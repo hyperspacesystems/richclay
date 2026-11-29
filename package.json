@@ -1,7 +1,7 @@
 {
   "name": "richclay",
   "version": "0.10.1",
-  "description": "Hyperclay-compatible DOM-first rich text editor built on Squire.",
+  "description": "DOM-first rich text editor for HTML file apps, built on Squire.",
   "type": "module",
   "license": "MIT-0",
   "author": "David Miranda",
