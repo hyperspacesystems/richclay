@@ -1,6 +1,6 @@
 {
   "name": "richclay",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "DOM-first rich text editor for HTML file apps, built on Squire.",
   "type": "module",
   "license": "MIT-0",

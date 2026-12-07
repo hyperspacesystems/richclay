@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-07
+
+### Changed
+- No user-facing changes.
+
 ## [0.10.1] - 2026-11-28
 
 ### Changed
