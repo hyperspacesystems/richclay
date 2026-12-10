@@ -3,12 +3,11 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { buildVendorBundle } from './vendor-build.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.join(__dirname, '..')
 const workspace = path.join(rootDir, '..')
-
-const distFile = path.join(rootDir, 'dist', 'richclay.min.js')
 
 const WRAPPER_CODE = `
 // Auto-export to window unless suppressed by loader. The self-contained bundle
@@ -57,12 +56,7 @@ if (!targets.length) {
   process.exit(1)
 }
 
-if (!fs.existsSync(distFile)) {
-  console.error('Error: dist/richclay.min.js not found. Run "npm run build" first.')
-  process.exit(1)
-}
-
-const bundle = fs.readFileSync(distFile, 'utf8')
+const bundle = buildVendorBundle()
 const contentFor = form => (form === 'vendor' ? `${bundle.trim()}\n${WRAPPER_CODE}` : bundle)
 
 if (isCheck) {
